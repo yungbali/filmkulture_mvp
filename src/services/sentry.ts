@@ -1,11 +1,23 @@
 /**
  * Film Kulture Sentry Configuration
  *
- * Error tracking and performance monitoring with Sentry
+ * Error tracking and performance monitoring with Sentry.
+ * Web builds skip native Sentry entirely.
  */
 
-import * as Sentry from '@sentry/react-native';
+import React from 'react';
+import { Platform } from 'react-native';
 import { errorHandler } from '../utils/errorHandler';
+
+// Sentry is native-only — on web we use no-ops
+let Sentry: any = null;
+if (Platform.OS !== 'web') {
+  try {
+    Sentry = require('@sentry/react-native');
+  } catch {
+    // Not available
+  }
+}
 
 // Sentry DSN from environment variable
 const SENTRY_DSN = process.env.EXPO_PUBLIC_SENTRY_DSN;
@@ -14,6 +26,8 @@ const SENTRY_DSN = process.env.EXPO_PUBLIC_SENTRY_DSN;
  * Initialize Sentry
  */
 export function initializeSentry() {
+  if (!Sentry) return; // web — skip
+
   // Only initialize if DSN is set and not in development
   if (!SENTRY_DSN) {
     console.warn('⚠️ EXPO_PUBLIC_SENTRY_DSN not set - error tracking disabled');
@@ -105,47 +119,35 @@ export function setSentryUser(user: {
   email?: string;
   name?: string;
 }) {
-  Sentry.setUser({
-    id: user.id,
-    email: user.email,
-    username: user.name,
-  });
+  Sentry?.setUser({ id: user.id, email: user.email, username: user.name });
 }
 
 /**
  * Clear user context
  */
 export function clearSentryUser() {
-  Sentry.setUser(null);
+  Sentry?.setUser(null);
 }
 
 /**
  * Add breadcrumb for debugging
  */
 export function addBreadcrumb(message: string, data?: Record<string, any>) {
-  Sentry.addBreadcrumb({
-    message,
-    data,
-    level: 'info',
-  });
+  Sentry?.addBreadcrumb({ message, data, level: 'info' });
 }
 
 /**
  * Capture a message
  */
-export function captureMessage(message: string, level: Sentry.SeverityLevel = 'info') {
-  Sentry.captureMessage(message, level);
+export function captureMessage(message: string, level = 'info') {
+  Sentry?.captureMessage(message, level);
 }
 
 /**
  * Capture an exception
  */
 export function captureException(error: Error, context?: Record<string, any>) {
-  Sentry.captureException(error, {
-    contexts: {
-      custom: context,
-    },
-  });
+  Sentry?.captureException(error, { contexts: { custom: context } });
 }
 
 /**
@@ -159,6 +161,6 @@ export function startTransaction(name: string, op: string) {
 }
 
 /**
- * Wrap component with Sentry error boundary
+ * Wrap component with Sentry error boundary (native only)
  */
-export const SentryErrorBoundary = Sentry.ErrorBoundary;
+export const SentryErrorBoundary = Sentry?.ErrorBoundary ?? (({ children }: { children: React.ReactNode }) => children);

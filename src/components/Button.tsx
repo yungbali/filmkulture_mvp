@@ -164,8 +164,8 @@ export const Button: React.FC<ButtonProps> = ({
                   variant={size === 'sm' ? 'buttonSmall' : 'button'}
                   color="textInverse"
                   style={[
-                    leftIcon && styles.textWithLeftIcon,
-                    rightIcon && styles.textWithRightIcon,
+                    leftIcon ? styles.textWithLeftIcon : null,
+                    rightIcon ? styles.textWithRightIcon : null,
                   ]}
                 >
                   {title}
@@ -209,8 +209,8 @@ export const Button: React.FC<ButtonProps> = ({
               variant={size === 'sm' ? 'buttonSmall' : 'button'}
               color={variantStyles.textColor}
               style={[
-                leftIcon && styles.textWithLeftIcon,
-                rightIcon && styles.textWithRightIcon,
+                leftIcon ? styles.textWithLeftIcon : null,
+                rightIcon ? styles.textWithRightIcon : null,
               ]}
             >
               {title}

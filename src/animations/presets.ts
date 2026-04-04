@@ -37,31 +37,31 @@ export const TIMING = {
 export const EASING = {
   // Snappy entrance - fast start, smooth end
   // Like a film cut that lands with impact
-  snappy: Easing.bezier(0.25, 0.1, 0.25, 1),
+  snappy: Easing.bezier(0.25, 0.1, 0.25, 1).factory(),
 
   // Smooth glide - gentle throughout
   // Like a dolly shot across a scene
-  smooth: Easing.bezier(0.4, 0.0, 0.2, 1),
+  smooth: Easing.bezier(0.4, 0.0, 0.2, 1).factory(),
 
   // Dramatic entrance - slow start, punchy end
   // Like a reveal in a thriller
-  dramatic: Easing.bezier(0.0, 0.0, 0.2, 1),
+  dramatic: Easing.bezier(0.0, 0.0, 0.2, 1).factory(),
 
   // Bounce settle - overshoot then settle
   // Like film grain settling into focus
-  bounce: Easing.bezier(0.34, 1.56, 0.64, 1),
+  bounce: Easing.bezier(0.34, 1.56, 0.64, 1).factory(),
 
   // Cinematic slow-mo - ultra smooth
   // Like slow motion footage
-  slowmo: Easing.bezier(0.16, 1, 0.3, 1),
+  slowmo: Easing.bezier(0.16, 1, 0.3, 1).factory(),
 
   // Exit curve - quick start, fade out
   // Like a fade to black
-  exit: Easing.bezier(0.4, 0.0, 1, 1),
+  exit: Easing.bezier(0.4, 0.0, 1, 1).factory(),
 
   // Elastic spring - playful bounce
-  elastic: Easing.bezier(0.68, -0.55, 0.265, 1.55),
-} as const;
+  elastic: Easing.bezier(0.68, -0.55, 0.265, 1.55).factory(),
+};
 
 // ═══════════════════════════════════════════════════════════════
 // SPRING CONFIGURATIONS

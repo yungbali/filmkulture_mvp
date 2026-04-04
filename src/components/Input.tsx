@@ -78,8 +78,8 @@ export const Input: React.FC<InputProps> = ({
         <TextInput
           style={[
             styles.input,
-            leftIcon && styles.inputWithLeftIcon,
-            (rightIcon || isPassword) && styles.inputWithRightIcon,
+            leftIcon ? styles.inputWithLeftIcon : null,
+            (rightIcon || isPassword) ? styles.inputWithRightIcon : null,
             style,
           ]}
           placeholderTextColor={colors.textMuted}

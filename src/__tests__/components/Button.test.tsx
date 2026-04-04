@@ -39,7 +39,7 @@ describe('Button Component', () => {
 
     const { getByText } = render(<Button title="Haptic Test" />);
 
-    fireEvent.press(getByText('Haptic Test'));
+    fireEvent(getByText('Haptic Test'), 'pressIn');
 
     await new Promise(resolve => setTimeout(resolve, 100));
 

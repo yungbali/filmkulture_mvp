@@ -65,7 +65,7 @@ export function initializeSentry() {
     integrations: [],
 
     // Before send hook - modify or drop events
-    beforeSend(event, hint) {
+    beforeSend(event: any, hint: any) {
       // Don't send events in development
       if (__DEV__) {
         console.log('Sentry event (dev):', event);
@@ -89,7 +89,7 @@ export function initializeSentry() {
     },
 
     // Before breadcrumb hook - modify or drop breadcrumbs
-    beforeBreadcrumb(breadcrumb) {
+    beforeBreadcrumb(breadcrumb: any) {
       // Filter out console breadcrumbs in production
       if (breadcrumb.category === 'console') {
         return null;

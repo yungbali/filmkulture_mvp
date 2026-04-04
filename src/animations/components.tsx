@@ -234,9 +234,9 @@ export const ZoomInView: React.FC<ZoomInViewProps> = ({
 
 interface ShimmerSkeletonProps {
   /** Width */
-  width: number | string;
+  width: number | `${number}%`;
   /** Height */
-  height: number | string;
+  height: number | `${number}%`;
   /** Border radius */
   borderRadius?: number;
   /** Style */
